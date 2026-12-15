@@ -247047,5 +247047,329 @@
         "bytes": 110560
       }
     ]
+  },
+  {
+    "id": "fo-spiegel-laecheln",
+    "file": "assets/originals/fo-spiegel-laecheln.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-laecheln-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 27872
+      },
+      {
+        "file": "images/fo-spiegel-laecheln-960.webp",
+        "width": 960,
+        "height": 721,
+        "bytes": 85892
+      },
+      {
+        "file": "images/fo-spiegel-laecheln-1600.webp",
+        "width": 1600,
+        "height": 1201,
+        "bytes": 173948
+      }
+    ]
+  },
+  {
+    "id": "fo-spiegel-wasserfall",
+    "file": "assets/originals/fo-spiegel-wasserfall.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-wasserfall-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 38076
+      },
+      {
+        "file": "images/fo-spiegel-wasserfall-960.webp",
+        "width": 960,
+        "height": 721,
+        "bytes": 140638
+      },
+      {
+        "file": "images/fo-spiegel-wasserfall-1600.webp",
+        "width": 1600,
+        "height": 1201,
+        "bytes": 325498
+      }
+    ]
+  },
+  {
+    "id": "fo-spiegel-blick",
+    "file": "assets/originals/fo-spiegel-blick.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-blick-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 15340
+      },
+      {
+        "file": "images/fo-spiegel-blick-960.webp",
+        "width": 960,
+        "height": 721,
+        "bytes": 47678
+      },
+      {
+        "file": "images/fo-spiegel-blick-1600.webp",
+        "width": 1600,
+        "height": 1201,
+        "bytes": 94198
+      }
+    ]
+  },
+  {
+    "id": "fo-spiegel-gehalten",
+    "file": "assets/originals/fo-spiegel-gehalten.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-gehalten-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 40424
+      },
+      {
+        "file": "images/fo-spiegel-gehalten-960.webp",
+        "width": 960,
+        "height": 721,
+        "bytes": 138080
+      },
+      {
+        "file": "images/fo-spiegel-gehalten-1600.webp",
+        "width": 1600,
+        "height": 1201,
+        "bytes": 297438
+      }
+    ]
+  },
+  {
+    "id": "fo-spiegel-leopard",
+    "file": "assets/originals/fo-spiegel-leopard.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-leopard-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 45318
+      },
+      {
+        "file": "images/fo-spiegel-leopard-960.webp",
+        "width": 960,
+        "height": 721,
+        "bytes": 162076
+      },
+      {
+        "file": "images/fo-spiegel-leopard-1600.webp",
+        "width": 1600,
+        "height": 1201,
+        "bytes": 350698
+      }
+    ]
+  },
+  {
+    "id": "fo-spiegel-herz",
+    "file": "assets/originals/fo-spiegel-herz.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-herz-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 30624
+      },
+      {
+        "file": "images/fo-spiegel-herz-960.webp",
+        "width": 960,
+        "height": 721,
+        "bytes": 90314
+      },
+      {
+        "file": "images/fo-spiegel-herz-1600.webp",
+        "width": 1600,
+        "height": 1201,
+        "bytes": 179390
+      }
+    ]
+  },
+  {
+    "id": "fo-spiegel-ruecken",
+    "file": "assets/originals/fo-spiegel-ruecken.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-ruecken-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 45776
+      },
+      {
+        "file": "images/fo-spiegel-ruecken-960.webp",
+        "width": 960,
+        "height": 721,
+        "bytes": 162122
+      },
+      {
+        "file": "images/fo-spiegel-ruecken-1600.webp",
+        "width": 1600,
+        "height": 1201,
+        "bytes": 356944
+      }
+    ]
+  },
+  {
+    "id": "fo-spiegel-blau",
+    "file": "assets/originals/fo-spiegel-blau.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-blau-480.webp",
+        "width": 480,
+        "height": 639,
+        "bytes": 41048
+      },
+      {
+        "file": "images/fo-spiegel-blau-960.webp",
+        "width": 960,
+        "height": 1279,
+        "bytes": 119640
+      },
+      {
+        "file": "images/fo-spiegel-blau-1600.webp",
+        "width": 1600,
+        "height": 2131,
+        "bytes": 245988
+      }
+    ]
+  },
+  {
+    "id": "fo-spiegel-teich",
+    "file": "assets/originals/fo-spiegel-teich.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-teich-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 29000
+      },
+      {
+        "file": "images/fo-spiegel-teich-960.webp",
+        "width": 960,
+        "height": 721,
+        "bytes": 104254
+      },
+      {
+        "file": "images/fo-spiegel-teich-1600.webp",
+        "width": 1600,
+        "height": 1201,
+        "bytes": 236758
+      }
+    ]
+  },
+  {
+    "id": "fo-spiegel-moos",
+    "file": "assets/originals/fo-spiegel-moos.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Katharina",
+    "variants": [
+      {
+        "file": "images/fo-spiegel-moos-480.webp",
+        "width": 480,
+        "height": 639,
+        "bytes": 54692
+      },
+      {
+        "file": "images/fo-spiegel-moos-960.webp",
+        "width": 960,
+        "height": 1279,
+        "bytes": 141538
+      },
+      {
+        "file": "images/fo-spiegel-moos-1600.webp",
+        "width": 1600,
+        "height": 2131,
+        "bytes": 257314
+      }
+    ]
+  },
+  {
+    "id": "tp-thomas",
+    "file": "assets/originals/tp-thomas.jpg",
+    "url": "",
+    "page": "Upload",
+    "name": "Thomas",
+    "variants": [
+      {
+        "file": "images/tp-thomas-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 38778
+      },
+      {
+        "file": "images/tp-thomas-960.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 95764
+      },
+      {
+        "file": "images/tp-thomas-1600.webp",
+        "width": 1536,
+        "height": 2048,
+        "bytes": 169138
+      }
+    ]
+  },
+  {
+    "id": "tp-elisa",
+    "file": "assets/originals/tp-elisa.jpg",
+    "url": "https://drive.google.com/drive/folders/1-kVwhOS_RHSgkbIqhfBjubPlKr1si3qj",
+    "page": "Drive-Ordner Testimonial Fotos",
+    "name": "elisa",
+    "variants": [
+      {
+        "file": "images/tp-elisa-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 19196
+      },
+      {
+        "file": "images/tp-elisa-960.webp",
+        "width": 500,
+        "height": 500,
+        "bytes": 20638
+      },
+      {
+        "file": "images/tp-elisa-1600.webp",
+        "width": 500,
+        "height": 500,
+        "bytes": 20638
+      }
+    ]
   }
 ]

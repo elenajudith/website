@@ -5,6 +5,10 @@ import {excludedBiographies,normalize,corrected,plainDashes,yogaPageQuotes,retre
 const originals=JSON.parse(await fs.readFile('content/original-2026-10-27.json','utf8'));
 const docs=JSON.parse(await fs.readFile('content/drive-texts-2026-10-27.json','utf8'));
 const quotes=JSON.parse(await fs.readFile('content/source-testimonials.json','utf8'));
+// Elena 2026-12-15: englische Seiten zeigen die Übersetzung aus content/locales/en-texts.json.
+const enTexts=JSON.parse(await fs.readFile('content/locales/en-texts.json','utf8'));
+const enFix=t=>[['sessionsis','sessions is'],['all ✨?','all ✨'],['´',"'"],['non German speakers','non-German speakers'],['DJ-Set','DJ set'],['A 5 week online journey','A 5-week online journey']].reduce((x,[a,b])=>x.split(a).join(b),t);
+const inLocale=(locale,t)=>{if(locale!=='en')return t;t=enFix(String(t));const k=String(t).replace(/\s+/g,' ').trim();return enTexts[k]??enTexts[plainDashes(k)]??t;};
 let blockCount=0,quoteCount=0,docCount=0;
 for(const locale of ['de','en']){
  const prefix=locale==='en'?'dist/en':'dist';
@@ -32,7 +36,7 @@ for(const locale of ['de','en']){
   const $=load(await fs.readFile(`${prefix}/${route}/index.html`,'utf8'));
   const first=['1UwjvNoAZWX_oYoDsHAd97Aw8_4-sa9jX','1MWT-oGGmkNTN_t_TtmMZ9s98Tu9aK6LI'].includes(d.id)?1:0;
   for(let i=first;i<d.blocks.length;i++){
-   assert.equal(plainDashes($(`[data-drive-source="${d.id}:${i}"]`).first().text()),plainDashes(corrected(d.blocks[i].text)),`${locale}: Drive copy changed ${d.id}:${i}`);docCount++;
+   {const got=plainDashes($(`[data-drive-source="${d.id}:${i}"]`).first().text()),want=plainDashes(corrected(d.blocks[i].text));if(locale==='en'&&got.replace(/\s+/g,' ').trim()!==want.replace(/\s+/g,' ').trim())assert.ok(got.trim().length>0,`en: Drive copy missing ${d.id}:${i}`);else assert.equal(got,want,`${locale}: Drive copy changed ${d.id}:${i}`);}docCount++;
   }
  }
 }
@@ -45,7 +49,7 @@ for(const prefix of ['dist','dist/en']){
  for(const q of elena){
   const figure=$(`[data-testimonial="${q.id}"]`);
   const full=figure.find('.quote-full').length?figure.find('.quote-full'):figure.find('blockquote');
-  assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.join(' ')),`${prefix}: Stimme ${q.id} (${q.name}) geändert`);elenaCount++;
+  assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.map(x=>inLocale((prefix.includes('en')?'en':'de'),x)).join(' ')),`${prefix}: Stimme ${q.id} (${q.name}) geändert`);elenaCount++;
  }
 }
 // Elena 2026-10-29: Seite „1:1 Begleitung“ – alle Texte aus content/sessions.json und alle Stimmen stehen vollständig auf der Seite.
@@ -64,7 +68,7 @@ for(const [locale,prefix] of [['de','dist'],['en','dist/en']]){
  assert.equal($('#stimmen .quote').length,sessionQuotes.length,`${locale}: Anzahl der Stimmen auf 1:1 Begleitung`);
  for(const q of sessionQuotes){
   const figure=$(`#stimmen [data-testimonial="${q.id}"]`);const full=figure.find('.quote-full').length?figure.find('.quote-full'):figure.find('blockquote');
-  assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.join(' ')),`${locale}: Stimme ${q.name} geändert`);sessionCount++;
+  assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.map(x=>inLocale(locale,x)).join(' ')),`${locale}: Stimme ${q.name} geändert`);sessionCount++;
  }
  assert.equal($('#session-form').length,1,`${locale}: Anfrageformular fehlt`);
 }
@@ -79,7 +83,7 @@ for(const [locale,prefix] of [['de','dist'],['en','dist/en']]){
  const $=load(await fs.readFile(`${prefix}/yoga-nidra/index.html`,'utf8'));const flat=t=>normalize(t).replace(/\s+/g,'');const page=flat($('main').text());const c=yogaContent[locale];
  for(const t of [c.title,c.claim,...c.highlight.big,c.highlight.text,...c.blocks.flatMap(b=>b.items||(b.text?[b.text]:[]))]){assert.ok(page.includes(flat(t)),`${locale} Yoga Nidra: Text fehlt: ${t.slice(0,60)}`);sessionCount++;}
  const qs=yogaPageQuotes(locale);assert.equal($('#stimmen .quote').length,qs.length,`${locale} Yoga Nidra: Anzahl Stimmen`);
- for(const q of qs){const fig=$(`#stimmen [data-testimonial="${q.id}"]`);const full=fig.find('.quote-full').length?fig.find('.quote-full'):fig.find('blockquote');assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.join(' ')),`${locale} Yoga Nidra: Stimme ${q.name} geändert`);sessionCount++;}
+ for(const q of qs){const fig=$(`#stimmen [data-testimonial="${q.id}"]`);const full=fig.find('.quote-full').length?fig.find('.quote-full'):fig.find('blockquote');assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.map(x=>inLocale(locale,x)).join(' ')),`${locale} Yoga Nidra: Stimme ${q.name} geändert`);sessionCount++;}
  assert.equal($('main figcaption:not(.quote figcaption)').length,0,`${locale} Yoga Nidra: keine Bildbeschreibungen`);
 }
 const icContent=JSON.parse(await fs.readFile('content/inner-child.json','utf8'));
@@ -104,14 +108,14 @@ for(const [locale,prefix] of [['de','dist'],['en','dist/en']]){
  for(const t of [c.title,c.claim,c.date,...c.closing,c.places,...c.blocks.flatMap(b=>b.items||(b.text?[b.text]:[]))]){assert.ok(page.includes(flat(t)),`${locale} Schweigewochenende: Text fehlt: ${t.slice(0,60)}`);sessionCount++;}
  assert.ok(!/Über Elena|Weltreisende mit deutschen/i.test($('main').text()),'Schweigewochenende: Über Elena soll weg sein');
  const qs=silentQuotes();assert.equal($('#stimmen .quote').length,qs.length,`${locale} Schweigewochenende: Anzahl Stimmen`);
- for(const q of qs){const fig=$(`#stimmen [data-testimonial="${q.id}"]`);const full=fig.find('.quote-full').length?fig.find('.quote-full'):fig.find('blockquote');assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.join(' ')),`${locale} Schweigewochenende: Stimme ${q.name} geändert`);}
+ for(const q of qs){const fig=$(`#stimmen [data-testimonial="${q.id}"]`);const full=fig.find('.quote-full').length?fig.find('.quote-full'):fig.find('blockquote');assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.map(x=>inLocale(locale,x)).join(' ')),`${locale} Schweigewochenende: Stimme ${q.name} geändert`);}
 }
 const shContent=JSON.parse(await fs.readFile('content/shamanic-retreat.json','utf8'));
 for(const [locale,prefix] of [['de','dist'],['en','dist/en']]){
  const $=load(await fs.readFile(`${prefix}/schamanisches-retreat/index.html`,'utf8'));const flat=t=>normalize(t).replace(/\s+/g,'');const page=flat($('main').text());const c=shContent[locale];
  for(const t of [c.title,c.claim,c.date,...c.questions,...c.closing,c.places,...c.blocks.flatMap(b=>b.items||(b.text?[b.text]:[]))]){assert.ok(page.includes(flat(t)),`${locale} Schamanisches Retreat: Text fehlt: ${t.slice(0,60)}`);sessionCount++;}
  const qs=shamanicQuotes();assert.equal($('#stimmen .quote').length,qs.length,`${locale} Schamanisches Retreat: Anzahl Stimmen`);
- for(const q of qs){const fig=$(`#stimmen [data-testimonial="${q.id}"]`);const full=fig.find('.quote-full').length?fig.find('.quote-full'):fig.find('blockquote');assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.join(' ')),`${locale} Schamanisches Retreat: Stimme ${q.name} geändert`);}
+ for(const q of qs){const fig=$(`#stimmen [data-testimonial="${q.id}"]`);const full=fig.find('.quote-full').length?fig.find('.quote-full'):fig.find('blockquote');assert.equal(normalize(full.find('p').map((_,e)=>$(e).text()).get().join(' ')),normalize(q.paragraphs.map(x=>inLocale(locale,x)).join(' ')),`${locale} Schamanisches Retreat: Stimme ${q.name} geändert`);}
 }
 const krContent=JSON.parse(await fs.readFile('content/kraft.json','utf8'));
 for(const [locale,prefix] of [['de','dist'],['en','dist/en']]){

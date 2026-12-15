@@ -5409,6 +5409,20 @@
     "en": "Glockenzelt vor Bergen bei Sonnenuntergang"
    },
    "position": "50% 50%"
+  },
+  {
+   "id": "tp-elisa",
+   "role": "portrait",
+   "shape": "circle",
+   "file": "assets/originals/tp-elisa.jpg",
+   "url": "https://drive.google.com/drive/folders/1-kVwhOS_RHSgkbIqhfBjubPlKr1si3qj",
+   "page": "Drive-Ordner Testimonial Fotos",
+   "name": "elisa",
+   "alt": {
+    "de": "Elisa",
+    "en": "Elisa"
+   },
+   "position": "50% 50%"
   }
  ]
 }

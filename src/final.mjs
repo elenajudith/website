@@ -562,5 +562,20 @@ export function finalize(html,{locale='de',route='/'}){
  // Elena 2026-11-03: Link zur Datenschutzerklärung neben dem Impressum
  $('.site-footer a[href$="/impressum/"]').each((_,el)=>{if(!$(el).next('a[href$="/datenschutz/"]').length)$(el).after(`<a href="${en?'/en':''}/datenschutz/">${en?'Privacy':'Datenschutz'}</a>`);});
  $('.site-footer a[href$="/datenschutz/"]').each((_,el)=>{if(!$(el).next('a[href$="/stimmen/"]').length)$(el).after(`<a href="${en?'/en':''}/stimmen/">${en?'Voices':'Stimmen'}</a>`);});
+ // Elena 2026-12-15: englische Fassung - deutsche Texte (Über mich, Stimmen) aus content/locales/en-texts.json.
+ if(en)translateRest($);
  return $.html();
+}
+
+const enTexts=JSON.parse(fs.readFileSync(new URL('../content/locales/en-texts.json',import.meta.url)));
+function translateRest($){
+ const norm=t=>t.replace(/\s+/g,' ').trim();
+ $('body *').contents().each((_,n)=>{if(n.type!=='text')return;const k=norm(n.data);if(k&&enTexts[k]){const lead=n.data.match(/^\s*/)[0],trail=n.data.match(/\s*$/)[0];n.data=lead+enTexts[k]+trail;}});
+ $('[alt],[aria-label],[title],[placeholder]').each((_,el)=>{for(const a of ['alt','aria-label','title','placeholder']){const v=$(el).attr(a);if(v&&enTexts[norm(v)])$(el).attr(a,enTexts[norm(v)]);}});
+ const fixes=[['on our lifes','on our lives'],['some sceptics-','some sceptics -'],['inherited and withhold','inherited and hold'],['all our facetts','all our facets'],['non - judgemental','non-judgemental'],['sessionsis','sessions is'],['all ✨?','all ✨'],['´',"'"],['non German speakers','non-German speakers'],['DJ-Set','DJ set'],['A 5 week online journey','A 5-week online journey'],['All is love or the cry for love.','Everything is love or a cry for love.'],['Everything is love or the cry for it.','Everything is love or a cry for love.']];
+ $('body *').contents().each((_,n)=>{if(n.type==='text')for(const [a,b] of fixes)if(n.data.includes(a))n.data=n.data.split(a).join(b);});
+ $('.quote-excerpt').each((_,el)=>{const full=$(el).siblings('.quote-full').first();if(!full.length)return;const words=norm(full.find('p').map((_,p)=>$(p).text()).get().join(' ')||full.text()).split(' ');$(el).find('p').first().text(words.slice(0,55).join(' ').replace(/[,;:–-]$/,'')+' …');});
+ const de=/[äöüß]|\b(und|der|die|das|ich|nicht|mit|für|ist|auf|sich|wir|du|dich|mir|mich|auch|wie|zu|von|bei|dass|sehr|habe)\b/i;
+ $('[lang=de]').each((_,el)=>{if(!de.test($(el).text()))$(el).attr('lang','en');});
+ $('.source-language').each((_,el)=>{const sec=$(el).parent();if(!de.test(sec.clone().find('.source-language').remove().end().text()))$(el).remove();});
 }

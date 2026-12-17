@@ -564,6 +564,8 @@ export function finalize(html,{locale='de',route='/'}){
  $('.site-footer a[href$="/datenschutz/"]').each((_,el)=>{if(!$(el).next('a[href$="/stimmen/"]').length)$(el).after(`<a href="${en?'/en':''}/stimmen/">${en?'Voices':'Stimmen'}</a>`);});
  // Elena 2026-12-15: englische Fassung - deutsche Texte (Über mich, Stimmen) aus content/locales/en-texts.json.
  if(en)translateRest($);
+ // Elena 2026-12-17: Bindestrich nie am Zeilenanfang - geschütztes Leerzeichen davor.
+ $('body *').not('script,style').contents().each((_,n)=>{if(n.type==='text'&&n.data.includes(' - '))n.data=n.data.split(' - ').join('\u00a0- ');});
  return $.html();
 }
 

@@ -36,7 +36,7 @@ for(const locale of ['de','en']){
   const $=load(await fs.readFile(`${prefix}/${route}/index.html`,'utf8'));
   const first=['1UwjvNoAZWX_oYoDsHAd97Aw8_4-sa9jX','1MWT-oGGmkNTN_t_TtmMZ9s98Tu9aK6LI'].includes(d.id)?1:0;
   for(let i=first;i<d.blocks.length;i++){
-   {const got=plainDashes($(`[data-drive-source="${d.id}:${i}"]`).first().text()),want=plainDashes(corrected(d.blocks[i].text));if(locale==='en'&&got.replace(/\s+/g,' ').trim()!==want.replace(/\s+/g,' ').trim())assert.ok(got.trim().length>0,`en: Drive copy missing ${d.id}:${i}`);else assert.equal(got,want,`${locale}: Drive copy changed ${d.id}:${i}`);}docCount++;
+   {const got=plainDashes($(`[data-drive-source="${d.id}:${i}"]`).first().text()).replace(/\u00a0/g,' '),want=plainDashes(corrected(d.blocks[i].text));if(locale==='en'&&got.replace(/\s+/g,' ').trim()!==want.replace(/\s+/g,' ').trim())assert.ok(got.trim().length>0,`en: Drive copy missing ${d.id}:${i}`);else assert.equal(got,want,`${locale}: Drive copy changed ${d.id}:${i}`);}docCount++;
   }
  }
 }

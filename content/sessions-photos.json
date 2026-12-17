@@ -5423,6 +5423,20 @@
     "en": "Elisa"
    },
    "position": "50% 50%"
+  },
+  {
+   "id": "mu-dj",
+   "role": "music",
+   "shape": "rect",
+   "file": "assets/originals/mu-dj.jpg",
+   "url": "",
+   "page": "Chat-Upload",
+   "name": "IMG_6907.jpg",
+   "alt": {
+    "de": "Elena legt am DJ-Pult unter einem Zelt mit roten Pompons auf",
+    "en": "Elena DJing at the decks under a tent with red pompoms"
+   },
+   "position": "50% 45%"
   }
  ]
 }

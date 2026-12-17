@@ -247371,5 +247371,32 @@
         "bytes": 20638
       }
     ]
+  },
+  {
+    "id": "mu-dj",
+    "file": "assets/originals/mu-dj.jpg",
+    "url": "",
+    "page": "Chat-Upload",
+    "name": "IMG_6907.jpg",
+    "variants": [
+      {
+        "file": "images/mu-dj-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 71080
+      },
+      {
+        "file": "images/mu-dj-960.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 196966
+      },
+      {
+        "file": "images/mu-dj-1600.webp",
+        "width": 1600,
+        "height": 2133,
+        "bytes": 394076
+      }
+    ]
   }
 ]

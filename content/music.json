@@ -33,6 +33,10 @@
     "text": "Meine Konzerte haben immer einen tief zeremoniellen Charakter. Sie verbinden meine eigene spirituelle Reise mit meiner Heilarbeit und werden so zu einem Gebet an das Leben und an die Reise, auf die wir uns alle begeben - als One Tribe der Neuen Erde."
    },
    {
+    "type": "photo",
+    "id": "mu-buehne"
+   },
+   {
     "type": "player",
     "which": "cambia"
    },
@@ -51,7 +55,7 @@
    },
    {
     "type": "photo",
-    "id": "mu-buehne"
+    "id": "mu-dj"
    },
    {
     "type": "heading",
@@ -125,6 +129,10 @@
     "text": "My concerts always have a deeply ceremonial character. They fuse my own spiritual journey with my healing work and so become a prayer offered to Life and to the journey we are all embarking on - as One Tribe of the New Earth."
    },
    {
+    "type": "photo",
+    "id": "mu-buehne"
+   },
+   {
     "type": "player",
     "which": "cambia"
    },
@@ -143,7 +151,7 @@
    },
    {
     "type": "photo",
-    "id": "mu-buehne"
+    "id": "mu-dj"
    },
    {
     "type": "heading",
